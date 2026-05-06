@@ -18,7 +18,6 @@ final class BrooklynView: ScreenSaverView {
     
     // MARK: Constant
     private enum Constant {
-        static let secondPerFrame = 1.0 / 30.0
         static let backgroundColor = NSColor(red: 0.00, green: 0.01, blue: 0.00, alpha:1.0)
     }
     
@@ -32,13 +31,11 @@ final class BrooklynView: ScreenSaverView {
     // MARK: Initialization
     required init?(coder decoder: NSCoder) {
         super.init(coder: decoder)
-        animationTimeInterval = Constant.secondPerFrame
         configure()
     }
-    
+
     override init?(frame: NSRect, isPreview: Bool) {
         super.init(frame: frame, isPreview: isPreview)
-        animationTimeInterval = Constant.secondPerFrame
         configure()
     }
 }
@@ -48,12 +45,15 @@ extension BrooklynView {
     
     override func startAnimation() {
         super.startAnimation()
+        videoLayer.player = manager.player
         manager.player.play()
     }
     
     override func stopAnimation() {
         super.stopAnimation()
         manager.player.pause()
+        manager.player.stop()
+        videoLayer.player = nil
     }
 }
 
